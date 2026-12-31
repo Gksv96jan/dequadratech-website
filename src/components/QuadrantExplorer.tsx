@@ -8,7 +8,7 @@ const squareStyles: Record<ServiceId, string> = {
   managed: "bg-paper text-ink",
   cloud: "bg-accent text-ink",
   security: "bg-coal text-paper",
-  build: "bg-paper/25 text-paper",
+  build: "bg-sand text-ink",
 };
 
 /**
