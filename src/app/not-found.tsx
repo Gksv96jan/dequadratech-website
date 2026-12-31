@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { QuadrantMark } from "@/components/Logo";
+import { LogoMark } from "@/components/Logo";
 
 export default function NotFound() {
   return (
     <section className="bg-paper">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
-        <QuadrantMark className="h-14 w-14 text-ink" />
+        <LogoMark className="h-14 w-auto" alt="DeQuadraTech logo" />
         <h1 className="mt-6 font-display text-4xl font-bold sm:text-5xl">
           That page is in another quadrant
         </h1>

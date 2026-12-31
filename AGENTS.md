@@ -90,7 +90,7 @@ src/
     about/           /about — why "Quadra", how we work
     contact/         /contact — contact form (mailto, no backend) + direct details
     sitemap.ts       /sitemap.xml        robots.ts   /robots.txt
-    icon.svg         Quadrant mark        not-found.tsx / error.tsx
+    icon.png         Official DQ logo favicon (original: assets/brand/)    not-found.tsx / error.tsx
   components/
     Logo.tsx  Header.tsx  Footer.tsx     (server components except Header menu state)
     QuadrantExplorer.tsx                 (client: click/keys to switch quadrant)
@@ -128,7 +128,8 @@ Conventions:
 
 1. Email is set (`business@dequadratech.com`, supplied by owner) and the
    production domain is confirmed as `dequadratech.com` (owner, 2026-12-31).
-   Owner will also supply: company logo (swap `Logo.tsx`/`icon.svg`), Twitter and
+   Official DQ logo supplied by owner and integrated (`public/logo.png`,
+   `src/app/icon.png`; original archived in `assets/brand/`). Owner will also supply Twitter and
    LinkedIn URLs (set `site.socials` in `src/lib/site.ts` — footer and Twitter
    metadata pick them up automatically), and a real photo for the About page
    (approved bundle C item D2, deferred until the asset arrives).

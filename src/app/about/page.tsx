@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { processSteps, services, site } from "@/lib/site";
-import { QuadrantMark } from "@/components/Logo";
+import { LogoMark } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "About",
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
             <div>
-              <QuadrantMark className="h-16 w-16 text-ink" />
+              <LogoMark className="h-16 w-auto" alt={`${site.name} logo`} />
               <h2
                 id="principles-heading"
                 className="mt-6 font-display text-3xl font-bold text-balance"
