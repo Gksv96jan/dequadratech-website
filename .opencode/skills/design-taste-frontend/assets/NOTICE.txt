@@ -1,0 +1,9 @@
+The taste-skill asset library (photos, HTML/CSS fragments, fonts) was
+intentionally not copied into this portable project folder: the SSD is exFAT
+with 1 MiB allocation blocks, so its ~5,500 small files would have cost
+several GB of real space. The skill's SKILL.md, references, scripts, library,
+subskills and tools are all present and usable.
+
+To restore the full library on APFS/NTFS/ext4, re-clone
+https://github.com/Leonxlnx/taste-skill and copy skills/taste-skill/assets/
+into this folder. See ../../SOURCES.md for full provenance.

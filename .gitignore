@@ -1,0 +1,26 @@
+# dependencies (reinstall anywhere with: npm ci)
+node_modules/
+
+# npm cache is kept local to this folder (see .npmrc) but never committed
+.npm-cache/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+
+# production / misc
+dist/
+*.tsbuildinfo
+
+# env files (keep .env.example only)
+.env*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+._*
+Thumbs.db
+*.log
+.idea/
+.vscode/

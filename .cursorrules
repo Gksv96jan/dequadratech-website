@@ -1,0 +1,15 @@
+Read AGENTS.md at the project root first — it is the canonical instruction
+file for this repo (stack, commands, code map, design rules, portability
+contract). This file exists only so Cursor picks the project up automatically.
+
+Key points (full detail in AGENTS.md):
+- Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4, src/ layout.
+- Everything must stay inside this folder: skills in .opencode/skills/,
+  MCP in opencode.json / .mcp.json, npm cache in .npm-cache/. No symlinks
+  (external SSD, exFAT). node_modules/ is disposable: reinstall with npm ci.
+- Company details and copy live only in src/lib/site.ts. Never invent clients,
+  metrics, or contact details.
+- Server Components by default; "use client" only for interactive islands.
+- Verify with npm run lint && npm run typecheck && npm run build.
+- Use Context7 MCP (configured in .mcp.json) for current Next.js/React/
+  Tailwind docs instead of relying on memory.
