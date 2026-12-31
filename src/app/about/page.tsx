@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { processSteps, services, site } from "@/lib/site";
 import { LogoMark } from "@/components/Logo";
@@ -56,6 +57,25 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-label="Working together" className="bg-paper">
+        <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
+          <figure>
+            <Image
+              src="/images/about-team-table.jpg"
+              alt="Overhead view of a team working around a wooden table with laptops, notebooks and phones"
+              width={1600}
+              height={1067}
+              priority
+              sizes="(max-width: 768px) 100vw, 1152px"
+              className="aspect-[21/9] w-full rounded-sm object-cover"
+            />
+            <figcaption className="mt-2 text-right text-xs text-smoke">
+              Stock photo by Marvin Meyer via Unsplash
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section aria-labelledby="principles-heading" className="bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
@@ -89,6 +109,19 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </nav>
+              <figure className="mt-10">
+                <Image
+                  src="/images/about-office.jpg"
+                  alt="Colleagues talking together in a bright modern office, one holding a laptop"
+                  width={1600}
+                  height={1200}
+                  sizes="(max-width: 1024px) 100vw, 384px"
+                  className="aspect-[4/3] w-full rounded-sm object-cover"
+                />
+                <figcaption className="mt-2 text-xs text-smoke">
+                  Stock photo by Mimi Thian via Unsplash
+                </figcaption>
+              </figure>
             </div>
             <ul className="grid gap-8 sm:grid-cols-2">
               {principles.map((principle) => (

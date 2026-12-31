@@ -142,8 +142,11 @@ Conventions:
 2. Add a real phone number / office location only if the owner supplies them.
 3. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production URL so
    canonicals/sitemap/OG metadata are correct.
-4. Consider replacing the `mailto:` contact form with a real form endpoint
-   (provider/Formspree/route handler) — keep the client validation either way.
+4. Contact form is no-backend by design: primary `mailto:` compose in the
+   visitor's own app, secondary Gmail web compose — both pre-filled, visitor
+   presses Send. Only replace with a form endpoint (Formspree/route handler)
+   if the owner wants one-click sending without the visitor's mail app;
+   keep the client validation either way.
 
 ## Definition of done for any change
 

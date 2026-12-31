@@ -25,8 +25,10 @@ function isServiceId(value: string): value is ServiceId {
 
 /**
  * Contact form with no backend: on submit it composes an email in the
- * visitor's own mail app (mailto:). Nothing is sent or stored by this site.
- * To use a real form endpoint later, replace handleSubmit only.
+ * visitor's own mail app (mailto:), or in Gmail web compose if they prefer.
+ * Everything is pre-filled; the visitor just presses Send. Nothing is sent
+ * or stored by this site. To use a real form endpoint later, replace
+ * composeEmail only.
  */
 export function ContactForm({ defaultService = "" }: { defaultService?: string }) {
   const [form, setForm] = useState<FormState>({
@@ -42,8 +44,7 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     };
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function validate(): boolean {
 
     const nextErrors: Partial<Record<keyof FormState, string>> = {};
     if (form.name.trim().length < 2) {
@@ -69,9 +70,12 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       if (firstInvalid) {
         document.getElementById(fieldIds[firstInvalid] ?? "")?.focus();
       }
-      return;
+      return false;
     }
+    return true;
+  }
 
+  function composeEmail(target: "mailto" | "gmail") {
     const serviceLabel =
       services.find((service) => service.id === form.service)?.title ?? "General enquiry";
     const subject = `Website enquiry — ${serviceLabel} — ${form.name.trim()}`;
@@ -84,9 +88,25 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
       form.message.trim(),
     ].join("\n");
 
+    if (target === "gmail") {
+      const url =
+        `https://mail.google.com/mail/?view=cm&fs=1` +
+        `&to=${encodeURIComponent(site.email)}` +
+        `&su=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      return;
+    }
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(
       subject,
     )}&body=${encodeURIComponent(body)}`;
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (validate()) {
+      composeEmail("mailto");
+    }
   }
 
   const inputClass =
@@ -208,16 +228,30 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         )}
       </div>
 
-      <button
-        type="submit"
-        className="w-full rounded-sm bg-accent-strong px-6 py-3.5 font-display text-base font-bold text-white transition-colors hover:bg-ink sm:w-auto"
-      >
-        Compose email to {site.name}
-      </button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="submit"
+          className="w-full rounded-sm bg-accent-strong px-6 py-3.5 font-display text-base font-bold text-white transition-colors hover:bg-ink sm:w-auto"
+        >
+          Compose email to {site.name}
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (validate()) {
+              composeEmail("gmail");
+            }
+          }}
+          className="w-full rounded-sm border-2 border-accent-strong px-6 py-3 font-display text-base font-bold text-accent-strong transition-colors hover:bg-accent-strong hover:text-white sm:w-auto"
+        >
+          Open in Gmail instead
+        </button>
+      </div>
       <p className="text-sm leading-relaxed text-smoke">
-        This opens your email app with the message ready to send to{" "}
-        <span className="font-medium text-ink">{site.email}</span>. Nothing is stored on this
-        website.
+        Either button opens your email app (or Gmail) with everything pre-filled —
+        just press <span className="font-medium text-ink">Send</span>. The message goes
+        to <span className="font-medium text-ink">{site.email}</span> from your own
+        address; nothing is stored on this website.
       </p>
     </form>
   );
