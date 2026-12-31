@@ -126,8 +126,8 @@ Conventions:
 
 ## Before deploying (owner TODOs in `src/lib/site.ts`)
 
-1. Email is set (`business@dequadratech.com`, supplied by owner). Confirm the
-   domain in `site.ts` matches the real production domain.
+1. Email is set (`business@dequadratech.com`, supplied by owner) and the
+   production domain is confirmed as `dequadratech.com` (owner, 2026-12-31).
    Owner will also supply: company logo (swap `Logo.tsx`/`icon.svg`), Twitter and
    LinkedIn URLs (set `site.socials` in `src/lib/site.ts` — footer and Twitter
    metadata pick them up automatically), and a real photo for the About page

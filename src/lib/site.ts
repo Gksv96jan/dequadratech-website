@@ -3,14 +3,15 @@
  * Components import from here — never hard-code emails, services, or claims.
  *
  * OWNER TODO before launch:
- *  - Confirm the domain below matches the real production domain.
+ *  - Domain confirmed by owner (dequadratech.com). Set NEXT_PUBLIC_SITE_URL
+ *    in the production environment to the same origin.
  *  - Add a real phone number / address only when supplied by the owner.
  *  - Set NEXT_PUBLIC_SITE_URL in .env.local to the production origin.
  */
 export const site = {
   name: "DeQuadraTech",
   legalName: "DeQuadraTech",
-  // TODO(owner): confirm this matches the real production domain.
+  // Confirmed by owner: production domain is dequadratech.com.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dequadratech.com",
   email: "business@dequadratech.com",
   tagline: "Four quadrants. One technology partner.",
