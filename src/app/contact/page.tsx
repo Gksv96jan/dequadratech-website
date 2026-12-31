@@ -112,7 +112,7 @@ export default async function ContactPage({
                   <li key={step.title} className="flex gap-4">
                     <span
                       aria-hidden="true"
-                      className={`mt-1 h-4 w-4 shrink-0 ${index === 1 ? "bg-accent" : "bg-ink"}`}
+                      className={`mt-1 h-4 w-4 shrink-0 ${index === 1 ? "bg-accent-strong" : "bg-ink"}`}
                     />
                     <div>
                       <h3 className="font-display font-bold">{step.title}</h3>

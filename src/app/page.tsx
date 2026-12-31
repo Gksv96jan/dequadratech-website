@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 const heroSquareStyles = [
   "bg-paper text-ink",
-  "bg-accent text-ink",
+  "bg-accent-strong text-paper",
   "bg-coal text-paper",
   "bg-paper/15 text-paper ring-1 ring-paper/30",
 ];
@@ -51,7 +51,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-sm bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors hover:bg-accent hover:text-ink"
+                className="rounded-sm bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors hover:bg-ink"
               >
                 Talk to {site.name}
               </Link>
@@ -136,7 +136,7 @@ export default function HomePage() {
               <li key={step.title} className="border-t-4 border-ink pt-5">
                 <span
                   aria-hidden="true"
-                  className={`mb-4 block h-4 w-4 ${index === 1 ? "bg-accent" : "bg-ink"}`}
+                  className={`mb-4 block h-4 w-4 ${index === 1 ? "bg-accent-strong" : "bg-ink"}`}
                 />
                 <h3 className="font-display text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{step.text}</p>
@@ -203,7 +203,7 @@ export default function HomePage() {
               >
                 <span
                   aria-hidden="true"
-                  className={`mb-5 block h-4 w-4 ${index === 1 ? "bg-accent" : "bg-ink"}`}
+                  className={`mb-5 block h-4 w-4 ${index === 1 ? "bg-accent-strong" : "bg-ink"}`}
                 />
                 <h3 className="font-display text-xl font-bold">{model.title}</h3>
                 <p
@@ -259,7 +259,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="shrink-0 rounded-sm bg-accent-strong px-8 py-4 font-display text-lg font-bold text-white transition-colors hover:bg-accent hover:text-ink"
+              className="shrink-0 rounded-sm bg-accent-strong px-8 py-4 font-display text-lg font-bold text-white transition-colors hover:bg-ink"
             >
               Start the conversation
             </Link>

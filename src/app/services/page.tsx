@@ -48,7 +48,7 @@ export default function ServicesPage() {
                   <p className="flex items-center gap-2.5 font-display text-sm font-semibold tracking-widest text-accent-strong uppercase">
                     <span
                       aria-hidden="true"
-                      className={`inline-block h-3.5 w-3.5 ${index % 3 === 1 ? "bg-accent" : "bg-ink"}`}
+                      className={`inline-block h-3.5 w-3.5 ${index % 3 === 1 ? "bg-accent-strong" : "bg-ink"}`}
                     />
                     {service.quadrant} quadrant
                   </p>
@@ -82,7 +82,7 @@ export default function ServicesPage() {
                       <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-2.5 w-2.5 shrink-0 bg-accent"
+                          className="mt-2 h-2.5 w-2.5 shrink-0 bg-accent-strong"
                         />
                         {item}
                       </li>

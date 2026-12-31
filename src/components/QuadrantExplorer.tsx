@@ -6,7 +6,7 @@ import { services, type ServiceId } from "@/lib/site";
 
 const squareStyles: Record<ServiceId, string> = {
   managed: "bg-cream text-ink",
-  cloud: "bg-accent text-ink",
+  cloud: "bg-accent-strong text-paper",
   security: "bg-coal text-paper",
   build: "bg-sand text-ink",
 };
@@ -55,7 +55,7 @@ export function QuadrantExplorer() {
         <ul className="mt-5 space-y-2">
           {active.deliverables.map((item) => (
             <li key={item} className="flex gap-3 text-[15px] leading-relaxed">
-              <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 bg-accent" />
+              <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 shrink-0 bg-accent-strong" />
               {item}
             </li>
           ))}
