@@ -11,12 +11,14 @@
   --color-paper: #f6f3ec;
   --color-cream: #efe9dc;
   --color-sand: #ddd5c2;
-  /* Brand red: hue-rotated from the DQ logo's magenta (#C12450) toward pure
-     red per owner request, keeping the same lightness/contrast roles.
-     accent-strong: deep red (text on paper 5.4:1, white-on-red 5.9:1);
-     accent: brightened sibling for small text on dark backgrounds (5.7:1). */
-  --color-accent: #d77171;
-  --color-accent-strong: #c12424;
+  /* Brand red-orange (vermillion, hue 8°): midway between pure red (0°) and
+     the original orange (17°), per owner request — neither full red nor full
+     orange. Same lightness/contrast roles as before.
+     accent-strong: deep red-orange (text on paper 5.1:1, on cream 4.7:1,
+     white-on-it 5.7:1); accent: brightened sibling for small text on dark
+     backgrounds (6.3:1 on ink). */
+  --color-accent: #d77f71;
+  --color-accent-strong: #bb3723;
   --color-smoke: #525c66;
   --color-mist: #aeb8c0;
 }

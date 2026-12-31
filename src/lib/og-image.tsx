@@ -40,7 +40,7 @@ export function createOgImage(title: string, subtitle: string = site.tagline) {
         >
           <div style={{ display: "flex", gap: 10, marginBottom: 36 }}>
             <div style={{ width: 26, height: 26, backgroundColor: "#F6F3EC", borderRadius: 3 }} />
-            <div style={{ width: 26, height: 26, backgroundColor: "#C12424", borderRadius: 3 }} />
+            <div style={{ width: 26, height: 26, backgroundColor: "#BB3723", borderRadius: 3 }} />
             <div style={{ width: 26, height: 26, backgroundColor: "#F6F3EC", opacity: 0.55, borderRadius: 3 }} />
             <div style={{ width: 26, height: 26, backgroundColor: "#F6F3EC", opacity: 0.8, borderRadius: 3 }} />
           </div>
@@ -71,7 +71,7 @@ export function createOgImage(title: string, subtitle: string = site.tagline) {
             style={{
               fontSize: 24,
               fontWeight: 700,
-              color: "#D77171",
+              color: "#D77F71",
               fontFamily: "sans-serif",
               marginTop: 40,
             }}
@@ -88,7 +88,7 @@ export function createOgImage(title: string, subtitle: string = site.tagline) {
           }}
         >
           <div style={quadrant("#F6F3EC")} />
-          <div style={quadrant("#C12424")} />
+          <div style={quadrant("#BB3723")} />
           <div style={quadrant("#1B2129")} />
           <div style={quadrant("#DDD5C2")} />
         </div>
