@@ -115,11 +115,13 @@ Conventions:
 - Brand motif: the **quadrant** — a 2×2 grid (De*Quadra*Tech) used for the four
   service blocks. The official logo is the owner's DQ monogram (`public/logo.png`,
   original in `assets/brand/`).
-- Palette: ink `#11151A`, warm paper `#F6F3EC`, brand magenta from the logo —
-  `accent-strong #C12450` (exact logo colour; text on paper, button fills) and
-  brightened `accent #D7718D` only for small text on dark backgrounds
-  (≥5:1 in their roles; large fills always use `accent-strong` — the bright
-  tint reads pastel pink as a solid block, owner feedback 2026-12-31).
+- Palette: ink `#11151A`, warm paper `#F6F3EC`, brand red — `accent-strong
+  #C12424` (deep red; text on paper, button/large fills) and brightened
+  `accent #D77171` only for small text on dark backgrounds (≥5:1 in their
+  roles; large fills always use `accent-strong` — the bright tint reads
+  pastel as a solid block). Colours were hue-rotated from the logo's magenta
+  `#C12450` toward red per owner request (2026-12-31); the logo asset itself
+  is unchanged.
   No purple/neon gradients, no glassmorphism, no glow.
 - Type: Space Grotesk (display) + Inter (body) via `next/font`. Plain, concrete
   copy — short sentences, real words, no invented claims.

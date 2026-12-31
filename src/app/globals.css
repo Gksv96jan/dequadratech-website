@@ -11,11 +11,12 @@
   --color-paper: #f6f3ec;
   --color-cream: #efe9dc;
   --color-sand: #ddd5c2;
-  /* Brand magenta sampled from the official DQ logo (#C12450).
-     accent-strong is the exact brand colour (text on paper, button fills);
-     accent is a brightened sibling for dark backgrounds (5.8:1 on ink). */
-  --color-accent: #d7718d;
-  --color-accent-strong: #c12450;
+  /* Brand red: hue-rotated from the DQ logo's magenta (#C12450) toward pure
+     red per owner request, keeping the same lightness/contrast roles.
+     accent-strong: deep red (text on paper 5.4:1, white-on-red 5.9:1);
+     accent: brightened sibling for small text on dark backgrounds (5.7:1). */
+  --color-accent: #d77171;
+  --color-accent-strong: #c12424;
   --color-smoke: #525c66;
   --color-mist: #aeb8c0;
 }
