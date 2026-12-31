@@ -51,7 +51,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/contact"
-                className="rounded-sm bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors hover:bg-ink"
+                className="rounded-sm border-2 border-accent-strong bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors duration-300 hover:bg-transparent"
               >
                 Talk to {site.name}
               </Link>
@@ -259,7 +259,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="shrink-0 rounded-sm bg-accent-strong px-8 py-4 font-display text-lg font-bold text-white transition-colors hover:bg-ink"
+              className="shrink-0 rounded-sm border-2 border-accent-strong bg-accent-strong px-8 py-4 font-display text-lg font-bold text-white transition-colors duration-300 hover:bg-transparent"
             >
               Start the conversation
             </Link>
