@@ -112,10 +112,12 @@ Conventions:
 
 ## Design system (from `design-taste-frontend` + `taste-copywriting`)
 
-- Brand motif: the **quadrant** — a 2×2 grid (De*Quadra*Tech). Logo = four squares,
-  one in accent orange.
-- Palette: ink `#101418`, warm paper `#F6F3EC`, accent orange `#E85D26`
-  (text-safe darker variant `accent-strong #C2481B` for small text on paper).
+- Brand motif: the **quadrant** — a 2×2 grid (De*Quadra*Tech) used for the four
+  service blocks. The official logo is the owner's DQ monogram (`public/logo.png`,
+  original in `assets/brand/`).
+- Palette: ink `#11151A`, warm paper `#F6F3EC`, brand magenta from the logo —
+  `accent-strong #C12450` (exact logo colour; text on paper, button fills) and
+  brightened `accent #D7718D` for dark backgrounds (both ≥5:1 in their roles).
   No purple/neon gradients, no glassmorphism, no glow.
 - Type: Space Grotesk (display) + Inter (body) via `next/font`. Plain, concrete
   copy — short sentences, real words, no invented claims.

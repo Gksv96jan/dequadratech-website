@@ -11,8 +11,11 @@
   --color-paper: #f6f3ec;
   --color-cream: #efe9dc;
   --color-sand: #ddd5c2;
-  --color-accent: #f0642e;
-  --color-accent-strong: #b24317;
+  /* Brand magenta sampled from the official DQ logo (#C12450).
+     accent-strong is the exact brand colour (text on paper, button fills);
+     accent is a brightened sibling for dark backgrounds (5.8:1 on ink). */
+  --color-accent: #d7718d;
+  --color-accent-strong: #c12450;
   --color-smoke: #525c66;
   --color-mist: #aeb8c0;
 }
