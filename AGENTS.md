@@ -126,7 +126,8 @@ Conventions:
 
 ## Before deploying (owner TODOs in `src/lib/site.ts`)
 
-1. Replace placeholder email (`hello@dequadratech.com`) and domain with real ones.
+1. Email is set (`business@dequadratech.com`, supplied by owner). Confirm the
+   domain in `site.ts` matches the real production domain.
    Owner will also supply: company logo (swap `Logo.tsx`/`icon.svg`), Twitter and
    LinkedIn URLs (set `site.socials` in `src/lib/site.ts` — footer and Twitter
    metadata pick them up automatically), and a real photo for the About page

@@ -3,16 +3,16 @@
  * Components import from here — never hard-code emails, services, or claims.
  *
  * OWNER TODO before launch:
- *  - Replace the placeholder email + domain below with the real ones.
+ *  - Confirm the domain below matches the real production domain.
  *  - Add a real phone number / address only when supplied by the owner.
  *  - Set NEXT_PUBLIC_SITE_URL in .env.local to the production origin.
  */
 export const site = {
   name: "DeQuadraTech",
   legalName: "DeQuadraTech",
-  // TODO(owner): replace placeholder domain + email with the real ones.
+  // TODO(owner): confirm this matches the real production domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dequadratech.com",
-  email: "hello@dequadratech.com",
+  email: "business@dequadratech.com",
   tagline: "Four quadrants. One technology partner.",
   // Short version for search results and social previews (keep under ~155 chars).
   metaDescription:
