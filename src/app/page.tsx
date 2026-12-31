@@ -2,12 +2,14 @@ import Link from "next/link";
 import {
   capabilities,
   engagementModels,
+  faqs,
   processSteps,
   services,
   site,
 } from "@/lib/site";
 import { QuadrantExplorer } from "@/components/QuadrantExplorer";
 import { Faq } from "@/components/Faq";
+import { JsonLd } from "@/components/JsonLd";
 
 const heroSquareStyles = [
   "bg-paper text-ink",
@@ -19,6 +21,18 @@ const heroSquareStyles = [
 export default function HomePage() {
   return (
     <>
+      {/* Structured data mirroring the visible FAQ below (keep in sync via site.ts). */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        }}
+      />
       {/* Hero */}
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:px-8">
@@ -59,27 +73,26 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div
+          <ul
             className="rise-late grid grid-cols-2 gap-3"
             aria-label="Our four service areas"
-            role="list"
           >
             {services.map((service, index) => (
-              <Link
-                key={service.id}
-                href={`/services#${service.id}`}
-                role="listitem"
-                className={`flex aspect-square flex-col justify-between rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
-              >
-                <span className="font-display text-xs font-semibold tracking-widest uppercase opacity-80">
-                  {service.quadrant}
-                </span>
-                <span className="font-display text-xl leading-tight font-bold sm:text-2xl">
-                  {service.title}
-                </span>
-              </Link>
+              <li key={service.id}>
+                <Link
+                  href={`/services#${service.id}`}
+                  className={`flex h-full aspect-square flex-col justify-between rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
+                >
+                  <span className="font-display text-xs font-semibold tracking-widest uppercase">
+                    {service.quadrant}
+                  </span>
+                  <span className="font-display text-xl leading-tight font-bold sm:text-2xl">
+                    {service.title}
+                  </span>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 

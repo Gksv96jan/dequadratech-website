@@ -5,6 +5,14 @@ import { services, site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services",
   description: `The four service quadrants at ${site.name}: managed IT and support, cloud and infrastructure, cybersecurity, and web, app and data development.`,
+  alternates: {
+    canonical: "/services",
+  },
+  openGraph: {
+    title: `Services · ${site.name}`,
+    description: `Managed IT, cloud, cybersecurity and web development — the four quadrants at ${site.name}.`,
+    url: "/services",
+  },
 };
 
 export default function ServicesPage() {

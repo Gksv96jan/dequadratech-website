@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,20 +25,33 @@ export const metadata: Metadata = {
     default: `${site.name} — ${site.tagline}`,
     template: `%s · ${site.name}`,
   },
-  description: site.description,
+  description: site.metaDescription,
   applicationName: site.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: site.url,
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
-    description: site.description,
+    description: site.metaDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.tagline}`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
-    description: site.description,
+    description: site.metaDescription,
+    images: ["/opengraph-image"],
+    ...(site.socials.twitter ? { site: site.socials.twitter } : {}),
   },
   robots: {
     index: true,
@@ -58,6 +72,34 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@graph": [
+              {
+                "@type": "WebSite",
+                "@id": `${site.url}/#website`,
+                name: site.name,
+                url: site.url,
+                inLanguage: "en-IN",
+                publisher: { "@id": `${site.url}/#business` },
+              },
+              {
+                "@type": "ProfessionalService",
+                "@id": `${site.url}/#business`,
+                name: site.name,
+                url: site.url,
+                email: site.email,
+                description: site.metaDescription,
+                areaServed: "Worldwide",
+                address: {
+                  "@type": "PostalAddress",
+                  addressCountry: "IN",
+                },
+              },
+            ],
+          }}
+        />
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

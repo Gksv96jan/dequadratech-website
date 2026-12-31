@@ -27,7 +27,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
           dark ? "text-paper" : "text-ink"
         }`}
       >
-        De<span className="text-accent-strong">Quadra</span>Tech
+        De<span className={dark ? "text-accent" : "text-accent-strong"}>Quadra</span>Tech
       </span>
     </span>
   );

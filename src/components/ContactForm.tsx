@@ -57,6 +57,18 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
     }
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
+      // Move keyboard/screen-reader focus to the first problem field.
+      const fieldIds: Partial<Record<keyof FormState, string>> = {
+        name: "contact-name",
+        email: "contact-email",
+        message: "contact-message",
+      };
+      const firstInvalid = (Object.keys(fieldIds) as (keyof FormState)[]).find(
+        (field) => nextErrors[field],
+      );
+      if (firstInvalid) {
+        document.getElementById(fieldIds[firstInvalid] ?? "")?.focus();
+      }
       return;
     }
 

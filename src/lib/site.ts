@@ -14,8 +14,16 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://dequadratech.com",
   email: "hello@dequadratech.com",
   tagline: "Four quadrants. One technology partner.",
+  // Short version for search results and social previews (keep under ~155 chars).
+  metaDescription:
+    "DeQuadraTech — managed IT support, cloud, cybersecurity and web development for growing businesses.",
   description:
-    "DeQuadraTech is an IT services company covering managed IT support, cloud and infrastructure, cybersecurity, and web, app and data development — so everyday technology stops being a distraction and starts being an advantage.",
+    "DeQuadraTech is an IT services company covering managed IT support, cloud and infrastructure, cybersecurity, and web, app and data development — so everyday technology stops being a distraction.",
+  // TODO(owner): fill in when supplied. Footer/social metadata render only when set.
+  socials: {
+    twitter: null as string | null,
+    linkedin: null as string | null,
+  },
   location: "India · serving clients remotely",
   hours: "Mon–Sat, 9:30–18:30 IST",
 } as const;

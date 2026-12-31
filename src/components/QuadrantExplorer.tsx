@@ -5,7 +5,7 @@ import Link from "next/link";
 import { services, type ServiceId } from "@/lib/site";
 
 const squareStyles: Record<ServiceId, string> = {
-  managed: "bg-paper text-ink",
+  managed: "bg-cream text-ink",
   cloud: "bg-accent text-ink",
   security: "bg-coal text-paper",
   build: "bg-sand text-ink",
@@ -38,7 +38,7 @@ export function QuadrantExplorer() {
                 isActive ? "ring-4 ring-accent ring-offset-2 ring-offset-paper" : ""
               }`}
             >
-              <span className="font-display text-xs font-semibold tracking-widest uppercase opacity-80">
+              <span className="font-display text-xs font-semibold tracking-widest uppercase">
                 {service.quadrant}
               </span>
               <span className="font-display text-xl leading-tight font-bold sm:text-2xl">

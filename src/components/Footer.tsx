@@ -23,6 +23,36 @@ export function Footer() {
                 {site.email}
               </a>
             </p>
+            {(site.socials.twitter || site.socials.linkedin) && (
+              <nav aria-label="Social media" className="mt-5">
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+                  {site.socials.twitter && (
+                    <li>
+                      <a
+                        href={site.socials.twitter}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-mist transition-colors hover:text-paper"
+                      >
+                        Twitter / X
+                      </a>
+                    </li>
+                  )}
+                  {site.socials.linkedin && (
+                    <li>
+                      <a
+                        href={site.socials.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-mist transition-colors hover:text-paper"
+                      >
+                        LinkedIn
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            )}
           </div>
 
           <nav aria-label="Footer">

@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { processSteps, site } from "@/lib/site";
+import { processSteps, services, site } from "@/lib/site";
 import { QuadrantMark } from "@/components/Logo";
 
 export const metadata: Metadata = {
   title: "About",
   description: `Why ${site.name} is built around four quadrants — and how we work: written scope, plain pricing, and no overselling.`,
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: `About · ${site.name}`,
+    description: `Why ${site.name} is built around four quadrants — written scope, plain pricing, and no overselling.`,
+    url: "/about",
+  },
 };
 
 const principles = [
@@ -64,6 +72,23 @@ export default function AboutPage() {
                 {site.location}. These principles are how every engagement —
                 a one-off project or ongoing managed cover — is run.
               </p>
+              <nav aria-label="Service quadrants" className="mt-8">
+                <h3 className="font-display text-sm font-bold tracking-wide uppercase">
+                  Explore the four quadrants
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {services.map((service) => (
+                    <li key={service.id}>
+                      <Link
+                        href={`/services#${service.id}`}
+                        className="font-medium text-accent-strong underline decoration-2 underline-offset-4 hover:text-ink"
+                      >
+                        {service.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
             </div>
             <ul className="grid gap-8 sm:grid-cols-2">
               {principles.map((principle) => (

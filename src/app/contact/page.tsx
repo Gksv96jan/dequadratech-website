@@ -5,6 +5,14 @@ import { ContactForm } from "@/components/ContactForm";
 export const metadata: Metadata = {
   title: "Contact",
   description: `Contact ${site.name} about managed IT, cloud, cybersecurity or web development. Tell us what is slowing you down — two or three sentences is enough.`,
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    title: `Contact · ${site.name}`,
+    description: `Tell ${site.name} what is slowing you down — managed IT, cloud, security or web development.`,
+    url: "/contact",
+  },
 };
 
 const nextSteps = [

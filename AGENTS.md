@@ -127,6 +127,10 @@ Conventions:
 ## Before deploying (owner TODOs in `src/lib/site.ts`)
 
 1. Replace placeholder email (`hello@dequadratech.com`) and domain with real ones.
+   Owner will also supply: company logo (swap `Logo.tsx`/`icon.svg`), Twitter and
+   LinkedIn URLs (set `site.socials` in `src/lib/site.ts` — footer and Twitter
+   metadata pick them up automatically), and a real photo for the About page
+   (approved bundle C item D2, deferred until the asset arrives).
 2. Add a real phone number / office location only if the owner supplies them.
 3. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production URL so
    canonicals/sitemap/OG metadata are correct.
