@@ -13,6 +13,9 @@ next-env.d.ts
 dist/
 *.tsbuildinfo
 
+# taste-skill generator proofs/working files (design-taste-frontend)
+.taste-skill/
+
 # env files (keep .env.example only)
 .env*
 !.env.example

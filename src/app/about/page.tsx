@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { processSteps, services, site } from "@/lib/site";
-import { LogoMark } from "@/components/Logo";
+import { SeamCompare } from "@/components/SeamCompare";
 
 export const metadata: Metadata = {
   title: "About",
@@ -39,113 +38,105 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      {/* Afterimage opening (design-taste-frontend): title at the seam,
+          context + action on solid ink, before/after demo below. */}
       <section className="bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
-            About {site.name}
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold text-balance sm:text-5xl">
-            Why “Quadra”?
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-            Because solid IT rests on four things done well: supporting people
-            day to day, running reliable infrastructure, keeping it secure, and
-            building the tools that move the business forward. We cover all
-            four, so you deal with one partner instead of four finger-pointing
-            vendors.
-          </p>
-        </div>
-      </section>
-
-      <section aria-label="Working together" className="bg-paper">
-        <div className="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
-          <figure>
-            <Image
-              src="/images/about-team-table.jpg"
-              alt="Overhead view of a team working around a wooden table with laptops, notebooks and phones"
-              width={1600}
-              height={1067}
-              priority
-              sizes="(max-width: 768px) 100vw, 1152px"
-              className="aspect-[21/9] w-full rounded-sm object-cover"
-            />
-            <figcaption className="mt-2 text-right text-xs text-smoke">
-              Stock photo by Marvin Meyer via Unsplash
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section aria-labelledby="principles-heading" className="bg-paper">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+        <div className="mx-auto max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-20 lg:px-8">
+          <div className="grid items-end gap-10 lg:grid-cols-[2fr_3fr]">
             <div>
-              <LogoMark className="h-16 w-auto" alt={`${site.name} logo`} />
-              <h2
-                id="principles-heading"
-                className="mt-6 font-display text-3xl font-bold text-balance"
-              >
-                How we work, in four principles
-              </h2>
-              <p className="mt-4 leading-relaxed text-ink/80">
-                {site.name} is an independent IT services company based in{" "}
-                {site.location}. These principles are how every engagement —
-                a one-off project or ongoing managed cover — is run.
+              <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
+                About {site.name}
               </p>
-              <nav aria-label="Service quadrants" className="mt-8">
-                <h3 className="font-display text-sm font-bold tracking-wide uppercase">
-                  Explore the four quadrants
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {services.map((service) => (
-                    <li key={service.id}>
-                      <Link
-                        href={`/services#${service.id}`}
-                        className="font-medium text-accent-strong underline decoration-2 underline-offset-4 hover:text-ink"
-                      >
-                        {service.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-              <figure className="mt-10">
-                <Image
-                  src="/images/about-office.jpg"
-                  alt="Colleagues talking together in a bright modern office, one holding a laptop"
-                  width={1600}
-                  height={1200}
-                  sizes="(max-width: 1024px) 100vw, 384px"
-                  className="aspect-[4/3] w-full rounded-sm object-cover"
-                />
-                <figcaption className="mt-2 text-xs text-smoke">
-                  Stock photo by Mimi Thian via Unsplash
-                </figcaption>
-              </figure>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">
+                Solid IT rests on four things done well: supporting people day
+                to day, running reliable infrastructure, keeping it secure,
+                and building the tools that move the business forward. We cover
+                all four — so you deal with one partner, not four
+                finger-pointing vendors.
+              </p>
+              <Link
+                href="/contact"
+                className="mt-7 inline-block rounded-sm bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors hover:bg-ink"
+              >
+                Talk to {site.name}
+              </Link>
             </div>
-            <ul className="grid gap-8 sm:grid-cols-2">
-              {principles.map((principle) => (
-                <li key={principle.title} className="border-t-4 border-ink pt-5">
-                  <h3 className="font-display text-lg font-bold">{principle.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink/80">{principle.text}</p>
-                </li>
-              ))}
-            </ul>
+            <h1 className="font-display text-6xl leading-[0.95] font-bold tracking-tight text-balance sm:text-8xl">
+              Why “Quadra”?
+            </h1>
+          </div>
+
+          <div className="mt-14">
+            <SeamCompare />
           </div>
         </div>
       </section>
 
+      {/* Principles as editorial rows — no card grid, no stock imagery. */}
+      <section id="principles" aria-labelledby="principles-heading" className="scroll-mt-24 bg-paper">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="principles-heading" className="max-w-xl font-display text-3xl font-bold text-balance sm:text-5xl">
+              How we work, in four principles
+            </h2>
+            <p className="max-w-sm leading-relaxed text-ink/80">
+              {site.name} is an independent IT services company based in{" "}
+              {site.location}. These same principles run every engagement —
+              a one-off project or ongoing managed cover.
+            </p>
+          </div>
+
+          <ul className="mt-12 border-b border-sand">
+            {principles.map((principle, index) => (
+              <li
+                key={principle.title}
+                className="grid gap-2 border-t border-sand py-7 sm:py-8 md:grid-cols-[72px_1fr_2fr] md:items-baseline md:gap-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`hidden h-5 w-5 md:block ${index % 2 === 1 ? "bg-accent-strong" : "bg-ink"}`}
+                />
+                <h3 className="font-display text-xl font-bold sm:text-2xl">
+                  {principle.title}
+                </h3>
+                <p className="max-w-2xl leading-relaxed text-ink/80">{principle.text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-8 text-[15px] leading-relaxed text-ink/80">
+            <span className="font-semibold text-ink">See each quadrant in detail:</span>{" "}
+            {services.map((service, index) => (
+              <span key={service.id}>
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                <Link
+                  href={`/services#${service.id}`}
+                  className="font-medium text-accent-strong underline decoration-2 underline-offset-4 hover:text-ink"
+                >
+                  {service.title}
+                </Link>
+              </span>
+            ))}
+          </p>
+        </div>
+      </section>
+
+      {/* Process as a timeline segments row (different treatment from Home). */}
       <section aria-labelledby="about-process-heading" className="bg-cream">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <h2
             id="about-process-heading"
-            className="max-w-2xl font-display text-3xl font-bold"
+            className="max-w-2xl font-display text-3xl font-bold sm:text-4xl"
           >
             The same four steps, every time
           </h2>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {processSteps.map((step) => (
-              <li key={step.title} className="border-t-4 border-ink pt-5">
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => (
+              <li key={step.title} className="relative border-t-2 border-ink pt-7">
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-[9px] left-0 h-4 w-4 ${index === 1 ? "bg-accent-strong" : "bg-ink"}`}
+                />
                 <h3 className="font-display text-xl font-bold">{step.title}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink/80">{step.text}</p>
               </li>

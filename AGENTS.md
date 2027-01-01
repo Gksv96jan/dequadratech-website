@@ -94,6 +94,7 @@ src/
   components/
     Logo.tsx  Header.tsx  Footer.tsx     (server components except Header menu state)
     QuadrantExplorer.tsx                 (client: click/keys to switch quadrant)
+    SeamCompare.tsx                      (client: About before/after seam slider)
     Faq.tsx                              (client accordion, aria-expanded)
     ContactForm.tsx                      (client: validation + mailto compose)
 ```
@@ -101,7 +102,7 @@ src/
 Conventions:
 
 - **Server Components by default.** Add `"use client"` only for state/browser APIs
-  (mark those files' components: Header, QuadrantExplorer, Faq, ContactForm).
+  (mark those files' components: Header, QuadrantExplorer, SeamCompare, Faq, ContactForm).
 - Import alias `@/*` → `src/*`. No relative `../../` imports across folders.
 - All company facts (email, services, FAQs, capabilities) come from `src/lib/site.ts`.
   Never hard-code an email/phone/stat in a component, and never invent client names,
@@ -137,8 +138,11 @@ Conventions:
    Official DQ logo supplied by owner and integrated (`public/logo.png`,
    `src/app/icon.png`; original archived in `assets/brand/`). Owner will also supply Twitter and
    LinkedIn URLs (set `site.socials` in `src/lib/site.ts` — footer and Twitter
-   metadata pick them up automatically), and a real photo for the About page
-   (approved bundle C item D2, deferred until the asset arrives).
+   metadata pick them up automatically). About intentionally uses NO stock
+   photos — generic stock imagery was rejected by the owner (2027-01-01) as
+   AI-template looking; the page uses the code-drawn `SeamCompare` demo
+   instead. Do not add stock photos without an explicit owner request; a real
+   owner/team photo would be welcome if supplied.
 2. Add a real phone number / office location only if the owner supplies them.
 3. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production URL so
    canonicals/sitemap/OG metadata are correct.
