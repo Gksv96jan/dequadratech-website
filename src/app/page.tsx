@@ -78,15 +78,15 @@ export default function HomePage() {
             aria-label="Our four service areas"
           >
             {services.map((service, index) => (
-              <li key={service.id}>
+              <li key={service.id} className="min-w-0">
                 <Link
                   href={`/services#${service.id}`}
-                  className={`flex h-full aspect-square flex-col justify-between rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
+                  className={`flex h-full aspect-square w-full min-w-0 flex-col justify-between overflow-hidden rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
                 >
-                  <span className="font-display text-xs font-semibold tracking-widest uppercase">
+                  <span className="font-display text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-widest">
                     {service.quadrant}
                   </span>
-                  <span className="font-display text-xl leading-tight font-bold sm:text-2xl">
+                  <span className="font-display text-lg leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
                     {service.title}
                   </span>
                 </Link>

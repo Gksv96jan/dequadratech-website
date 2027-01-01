@@ -1,22 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navLinks, site } from "@/lib/site";
 import { Logo } from "@/components/Logo";
 
+/**
+ * Mobile menu uses a native <details>/<summary> dropdown (remounted closed
+ * on every route change via key={pathname}) so it works even if JavaScript
+ * fails to hydrate — navigation must never depend on JS. Desktop nav and
+ * the header row are plain markup, unaffected by the details state.
+ */
 export function Header() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  // Close the mobile menu whenever the route changes. Adjusting state during
-  // render is the React-recommended pattern here (no effect needed).
-  const [prevPathname, setPrevPathname] = useState(pathname);
-  if (pathname !== prevPathname) {
-    setPrevPathname(pathname);
-    setOpen(false);
-  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-sand bg-paper/95 backdrop-blur">
@@ -49,50 +45,58 @@ export function Header() {
           </Link>
         </nav>
 
-        <button
-          type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-sand md:hidden"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            {open ? (
-              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
-            ) : (
+        {/* summary must be the first child of details for native behaviour */}
+        <details key={pathname} className="group relative md:hidden">
+          <summary
+            aria-label="Menu"
+            className="flex h-11 w-11 cursor-pointer touch-manipulation list-none items-center justify-center rounded-sm border border-sand [&::-webkit-details-marker]:hidden"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-6 w-6 group-open:hidden"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
               <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
+            </svg>
+            <svg
+              viewBox="0 0 24 24"
+              className="hidden h-6 w-6 group-open:block"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <path strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </summary>
+          <nav
+            aria-label="Mobile"
+            className="absolute top-[calc(100%+10px)] right-0 w-60 rounded-sm border border-sand bg-paper p-2 shadow-[0_16px_40px_rgba(17,21,26,0.18)]"
+          >
+            <ul className="flex flex-col">
+              {navLinks.map((link) => {
+                const current = pathname === link.href;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={current ? "page" : undefined}
+                      className={`block rounded-sm px-3 py-3 text-base font-medium ${
+                        current ? "text-accent-strong" : "text-ink"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </details>
       </div>
-
-      {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile"
-          className="border-t border-sand bg-paper px-4 pt-2 pb-4 md:hidden"
-        >
-          <ul className="flex flex-col">
-            {navLinks.map((link) => {
-              const current = pathname === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={current ? "page" : undefined}
-                    className={`block rounded-sm px-3 py-3 text-base font-medium ${
-                      current ? "text-accent-strong" : "text-ink"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
     </header>
   );
 }

@@ -34,14 +34,14 @@ export function QuadrantExplorer() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveId(service.id)}
-              className={`flex aspect-square flex-col justify-between rounded-sm border border-ink/15 p-5 text-left transition-transform duration-200 hover:-translate-y-0.5 sm:p-6 ${squareStyles[service.id]} ${
-                isActive ? "ring-4 ring-accent ring-offset-2 ring-offset-paper" : ""
+              className={`flex aspect-square w-full min-w-0 cursor-pointer touch-manipulation flex-col justify-between overflow-hidden rounded-sm border border-ink/15 p-5 text-left transition-transform duration-200 hover:-translate-y-0.5 sm:p-6 ${squareStyles[service.id]} ${
+                isActive ? "ring-2 ring-accent-strong ring-offset-2 ring-offset-paper" : ""
               }`}
             >
-              <span className="font-display text-xs font-semibold tracking-widest uppercase">
+              <span className="font-display text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-widest">
                 {service.quadrant}
               </span>
-              <span className="font-display text-xl leading-tight font-bold sm:text-2xl">
+              <span className="font-display text-lg leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
                 {service.title}
               </span>
             </button>

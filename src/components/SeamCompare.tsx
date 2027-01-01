@@ -22,7 +22,7 @@ function AfterDiagram() {
             <span className="font-display text-[10px] font-semibold tracking-widest uppercase sm:text-xs">
               {q.label}
             </span>
-            <span className="font-display text-base leading-tight font-bold sm:text-2xl">
+            <span className="font-display text-base leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
               {q.title}
             </span>
           </div>
