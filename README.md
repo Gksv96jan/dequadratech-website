@@ -54,13 +54,16 @@ Notes for this SSD (exFAT):
 ## Editing company details
 
 Everything factual — email, domain, services, FAQs, capabilities — lives in
-one file: [`src/lib/site.ts`](./src/lib/site.ts). Replace the placeholder
-email/domain there (marked `TODO`), and copy [`.env.example`](./.env.example)
-to `.env.local` with the real production URL before deploying.
+one file: [`src/lib/site.ts`](./src/lib/site.ts). Copy
+[`.env.example`](./.env.example) to `.env.local` for local settings; in
+production set the same variables in your host's environment settings.
 
-The contact form currently composes an email in the visitor's mail app
-(`mailto:`) — there is no backend. Wire it to a real form service when ready;
-the validation and UX stay the same.
+The contact form sends through `POST /api/contact` (Next.js route handler +
+[Resend](https://resend.com) free tier — 3,000 emails/month, 100/day).
+Set `RESEND_API_KEY` and a verified-domain `CONTACT_FROM_EMAIL` (see
+`.env.example`); without them the endpoint returns a friendly error and the
+form falls back to composing the same message in the visitor's own mail app
+or Gmail. Nothing is stored beyond the delivered email.
 
 ## Pages
 

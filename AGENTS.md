@@ -8,8 +8,10 @@ only point back here — edit rules here, not in those files.
 
 Marketing website for **DeQuadraTech**, an IT services company.
 Stack: **Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS v4**.
-There is no backend, database, or CMS. The contact form intentionally opens the
-visitor's email app (`mailto:`) — it does not send or store anything.
+There is no database or CMS. The only server code is `POST /api/contact`,
+which validates the form server-side and sends it via Resend (env: `RESEND_API_KEY`,
+`CONTACT_FROM_EMAIL` — see `.env.example`). The form keeps `mailto:`/Gmail compose
+as fallbacks; nothing is stored beyond the delivered email itself.
 
 ## Portability contract — read this first
 
@@ -81,14 +83,15 @@ Most relevant for everyday work on this site: `nextjs-developer`, `react-expert`
 ```
 src/
   lib/site.ts        Single source of truth for company details & copy data.
-                     >>> TODO owner: replace placeholder email/domain/phone there. <<<
+                     >>> Email + domain confirmed by owner. Phone only if supplied. <<<
   app/
     layout.tsx       Fonts, metadata, header/footer shell, skip-link
     page.tsx         Home: hero, quadrant explorer, process, capabilities,
                      engagement models, FAQ, CTA
     services/        /services — four service quadrants in detail
     about/           /about — why "Quadra", how we work
-    contact/         /contact — contact form (mailto, no backend) + direct details
+    contact/         /contact — contact form (Resend-backed) + direct details
+    api/contact/     route.ts — POST /api/contact: server validation + Resend send
     sitemap.ts       /sitemap.xml        robots.ts   /robots.txt
     icon.png         Official DQ logo favicon (original: assets/brand/)    not-found.tsx / error.tsx
   components/
@@ -96,7 +99,7 @@ src/
     QuadrantExplorer.tsx                 (client: click/keys to switch quadrant)
     SeamCompare.tsx                      (client: About before/after seam slider)
     Faq.tsx                              (client accordion, aria-expanded)
-    ContactForm.tsx                      (client: validation + mailto compose)
+    ContactForm.tsx                      (client: validation, /api/contact send, mailto/Gmail fallback)
 ```
 
 Conventions:
@@ -146,11 +149,14 @@ Conventions:
 2. Add a real phone number / office location only if the owner supplies them.
 3. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production URL so
    canonicals/sitemap/OG metadata are correct.
-4. Contact form is no-backend by design: primary `mailto:` compose in the
-   visitor's own app, secondary Gmail web compose — both pre-filled, visitor
-   presses Send. Only replace with a form endpoint (Formspree/route handler)
-   if the owner wants one-click sending without the visitor's mail app;
-   keep the client validation either way.
+4. Contact form backend is implemented (`/api/contact` + Resend). OWNER steps
+   remaining to activate it: create free Vercel + Resend accounts, deploy this
+   repo to Vercel, verify `dequadratech.com` in Resend (SPF/DKIM DNS records at
+   the registrar), and set `RESEND_API_KEY` + `CONTACT_FROM_EMAIL` in Vercel's
+   env settings (never in git/chat). Until then the endpoint returns 503 and
+   the form's mailto/Gmail fallbacks keep working. Free tiers: Resend 3,000/mo
+   (100/day), Vercel Hobby functions 1M invocations/mo (confirm commercial-use
+   terms before relying on Hobby long-term).
 
 ## Definition of done for any change
 

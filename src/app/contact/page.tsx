@@ -62,8 +62,9 @@ export default async function ContactPage({
               Send us a message
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-ink/80">
-              The button below opens your email app with everything pre-filled.
-              Prefer your own email instead? Write to{" "}
+              Fill the form and press Send — your message goes straight to our
+              inbox. Prefer your own email app? Use the buttons under the form,
+              or write to{" "}
               <a
                 href={`mailto:${site.email}`}
                 className="font-semibold text-accent-strong underline decoration-2 underline-offset-4 hover:text-ink"
