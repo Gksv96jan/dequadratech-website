@@ -37,10 +37,12 @@ body {
   color: var(--color-ink);
 }
 
-/* Visible, consistent keyboard focus everywhere (WCAG 2.2 AA). */
+/* Visible, consistent keyboard focus everywhere (WCAG 2.2 AA).
+   2px deep vermillion: ≥3:1 against both paper and ink (the bright tint
+   only reached 2.9:1 on paper and looked thick/pastel at 3px). */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 2px solid var(--color-accent-strong);
+  outline-offset: 2px;
   border-radius: 2px;
 }
 
