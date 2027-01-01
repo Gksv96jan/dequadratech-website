@@ -25,10 +25,9 @@ export const site = {
     twitter: null as string | null,
     linkedin: null as string | null,
   },
-  // TODO(owner): WhatsApp number in international format, digits only
-  // (no +, spaces, or dashes), e.g. "919876543210". Null until supplied;
-  // the "Start a conversation" CTAs then link to /contact instead.
-  whatsapp: null as string | null,
+  // Business WhatsApp in international format, digits only (no +, spaces,
+  // or dashes), supplied by owner. The "Start a conversation" CTAs link here.
+  whatsapp: "919111519599" as string | null,
   location: "India · serving clients remotely",
   hours: "Mon–Sat, 9:30–18:30 IST",
 } as const;
