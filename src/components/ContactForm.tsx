@@ -336,39 +336,41 @@ export function ContactForm({ defaultService = "" }: { defaultService?: string }
         disabled={sending}
         className="w-full rounded-sm bg-accent-strong px-6 py-3.5 font-display text-base font-bold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-60 sm:w-auto"
       >
-        {sending ? "Sending…" : `Send message to ${site.name}`}
+        {sending ? "Sending…" : "Send message"}
       </button>
 
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="text-sm text-smoke">Prefer your own email app?</span>
-        <button
-          type="button"
-          onClick={() => {
-            if (validate()) {
-              composeEmail("mailto");
-            }
-          }}
-          className="rounded-sm border-2 border-sand px-4 py-2 text-sm font-semibold transition-colors hover:border-accent-strong hover:text-accent-strong"
-        >
-          Email via your app
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            if (validate()) {
-              composeEmail("gmail");
-            }
-          }}
-          className="rounded-sm border-2 border-sand px-4 py-2 text-sm font-semibold transition-colors hover:border-accent-strong hover:text-accent-strong"
-        >
-          Open in Gmail
-        </button>
-      </div>
+      {/* Fallbacks only appear if sending fails, keeping the normal form to one button. */}
+      {submitError && (
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-sm text-smoke">Prefer your own email app?</span>
+          <button
+            type="button"
+            onClick={() => {
+              if (validate()) {
+                composeEmail("mailto");
+              }
+            }}
+            className="rounded-sm border-2 border-sand px-4 py-2 text-sm font-semibold transition-colors hover:border-accent-strong hover:text-accent-strong"
+          >
+            Email via your app
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (validate()) {
+                composeEmail("gmail");
+              }
+            }}
+            className="rounded-sm border-2 border-sand px-4 py-2 text-sm font-semibold transition-colors hover:border-accent-strong hover:text-accent-strong"
+          >
+            Open in Gmail
+          </button>
+        </div>
+      )}
       <p className="text-sm leading-relaxed text-smoke">
         Pressing Send delivers your message to{" "}
         <span className="font-medium text-ink">{site.email}</span> right away — no email
-        app needed. The fallback buttons open the same pre-filled message in your own
-        app or Gmail instead.
+        app needed.
       </p>
     </form>
   );

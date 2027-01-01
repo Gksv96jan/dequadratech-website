@@ -98,14 +98,14 @@ src/
     Logo.tsx  Header.tsx  Footer.tsx     (server components except Header menu state)
     QuadrantExplorer.tsx                 (client: click/keys to switch quadrant)
     SeamCompare.tsx                      (client: About before/after seam slider)
-    Faq.tsx                              (client accordion, aria-expanded)
+    Faq.tsx                              (server component: native <details> accordion, no JS)
     ContactForm.tsx                      (client: validation, /api/contact send, mailto/Gmail fallback)
 ```
 
 Conventions:
 
 - **Server Components by default.** Add `"use client"` only for state/browser APIs
-  (mark those files' components: Header, QuadrantExplorer, SeamCompare, Faq, ContactForm).
+  (mark those files' components: Header, QuadrantExplorer, SeamCompare, ContactForm).
 - Import alias `@/*` → `src/*`. No relative `../../` imports across folders.
 - All company facts (email, services, FAQs, capabilities) come from `src/lib/site.ts`.
   Never hard-code an email/phone/stat in a component, and never invent client names,
@@ -149,14 +149,14 @@ Conventions:
 2. Add a real phone number / office location only if the owner supplies them.
 3. Set `NEXT_PUBLIC_SITE_URL` (see `.env.example`) to the production URL so
    canonicals/sitemap/OG metadata are correct.
-4. Contact form backend is implemented (`/api/contact` + Resend). OWNER steps
-   remaining to activate it: create free Vercel + Resend accounts, deploy this
-   repo to Vercel, verify `dequadratech.com` in Resend (SPF/DKIM DNS records at
-   the registrar), and set `RESEND_API_KEY` + `CONTACT_FROM_EMAIL` in Vercel's
-   env settings (never in git/chat). Until then the endpoint returns 503 and
-   the form's mailto/Gmail fallbacks keep working. Free tiers: Resend 3,000/mo
-   (100/day), Vercel Hobby functions 1M invocations/mo (confirm commercial-use
-   terms before relying on Hobby long-term).
+4. Contact form backend is LIVE (`/api/contact` + Resend on Vercel, activated
+   2027-01-01): domain verified in Resend (DKIM + SPF CNAMEs at Hostinger DNS;
+   MX/SPF at apex remain Zoho's for the `business@` mailbox — do not add
+   Resend's receiving MX), env vars set in Vercel, production domain
+   `dequadratech.com` on Vercel (apex A `216.198.79.1`, www CNAME redirect to
+   apex). Free tiers in use: Resend 3,000/mo (100/day), Vercel Hobby functions
+   1M invocations/mo (confirm commercial-use terms before relying on Hobby
+   long-term). Secrets live only in Vercel env settings — never in git/chat.
 
 ## Definition of done for any change
 
