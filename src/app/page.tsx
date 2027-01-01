@@ -6,6 +6,7 @@ import {
   processSteps,
   services,
   site,
+  whatsappUrl,
 } from "@/lib/site";
 import { QuadrantExplorer } from "@/components/QuadrantExplorer";
 import { Faq } from "@/components/Faq";
@@ -258,7 +259,10 @@ export default function HomePage() {
               </p>
             </div>
             <Link
-              href="/contact"
+              href={whatsappUrl ?? "/contact"}
+              {...(whatsappUrl
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
               className="shrink-0 rounded-sm border-2 border-accent-strong bg-accent-strong px-8 py-4 font-display text-lg font-bold text-white transition-colors duration-300 hover:bg-transparent"
             >
               Start the conversation

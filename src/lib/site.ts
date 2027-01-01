@@ -25,9 +25,20 @@ export const site = {
     twitter: null as string | null,
     linkedin: null as string | null,
   },
+  // TODO(owner): WhatsApp number in international format, digits only
+  // (no +, spaces, or dashes), e.g. "919876543210". Null until supplied;
+  // the "Start a conversation" CTAs then link to /contact instead.
+  whatsapp: null as string | null,
   location: "India · serving clients remotely",
   hours: "Mon–Sat, 9:30–18:30 IST",
 } as const;
+
+/** Pre-filled WhatsApp chat link, or null while no number is configured. */
+export const whatsappUrl = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+      "Hello DeQuadraTech, I need help with my IT or website.",
+    )}`
+  : null;
 
 export type ServiceId = "managed" | "cloud" | "security" | "build";
 

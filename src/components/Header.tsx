@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks, site } from "@/lib/site";
+import { navLinks, site, whatsappUrl } from "@/lib/site";
 import { Logo } from "@/components/Logo";
 
 /**
@@ -38,7 +38,10 @@ export function Header() {
             );
           })}
           <Link
-            href="/contact"
+            href={whatsappUrl ?? "/contact"}
+            {...(whatsappUrl
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
             className="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-accent-strong"
           >
             Start a conversation
