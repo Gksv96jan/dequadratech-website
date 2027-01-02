@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
-  capabilities,
+  capabilityGroups,
   engagementModels,
   faqs,
   processSteps,
+  proofStats,
   services,
   site,
   whatsappUrl,
@@ -171,32 +172,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Capabilities */}
+      {/* Capabilities — grouped by quadrant, colour-coded panels instead of a pill list */}
       <section aria-labelledby="capabilities-heading" className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <Reveal className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-            <div>
-              <h2
-                id="capabilities-heading"
-                className="font-display text-3xl font-bold text-balance sm:text-4xl"
-              >
-                Tools we work with every week
-              </h2>
-              <p className="mt-4 leading-relaxed text-mist">
-                No loyalty to one vendor and no lock-in to us. We use proven,
-                mainstream platforms your next provider can also support.
-              </p>
-            </div>
-            <ul className="flex flex-wrap content-start gap-2.5" aria-label="Capabilities">
-              {capabilities.map((capability) => (
-                <li
-                  key={capability}
-                  className="rounded-full border border-paper/30 px-4 py-2 text-sm font-medium"
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2
+              id="capabilities-heading"
+              className="font-display text-3xl font-bold text-balance sm:text-4xl"
+            >
+              Tools we work with every week
+            </h2>
+            <p className="max-w-sm leading-relaxed text-mist">
+              No loyalty to one vendor and no lock-in to us. We use proven,
+              mainstream platforms your next provider can also support.
+            </p>
+          </div>
+          <Reveal className="mt-10">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {capabilityGroups.map((group, index) => (
+                <article
+                  key={group.service}
+                  className="rounded-sm border border-paper/15 bg-white/5 p-5 sm:p-6"
                 >
-                  {capability}
-                </li>
+                  <div className="flex items-center gap-3">
+                    <span
+                      aria-hidden="true"
+                      className={`h-4 w-4 shrink-0 ${
+                        ["bg-paper", "bg-accent-strong", "bg-mist", "bg-sand"][index]
+                      }`}
+                    />
+                    <h3 className="font-display text-base leading-tight font-bold text-paper">
+                      {group.service}
+                    </h3>
+                  </div>
+                  <ul className="mt-5 space-y-2.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-2.5 text-sm leading-relaxed text-mist"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="mt-1.5 h-2 w-2 shrink-0 bg-accent"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               ))}
-            </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Proof strip — real measured numbers about this site (see proofStats in site.ts) */}
+      <section aria-labelledby="proof-heading" className="bg-paper">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2
+              id="proof-heading"
+              className="font-display text-3xl font-bold text-balance sm:text-4xl"
+            >
+              Proof, not promises
+            </h2>
+            <p className="max-w-sm leading-relaxed text-ink/80">
+              Measured on dequadratech.com itself — the website is the demo.
+              Last checked January 2027.
+            </p>
+          </div>
+          <Reveal className="mt-10">
+            <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+              {proofStats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`border-t-4 pt-5 ${
+                    index % 2 === 1 ? "border-accent-strong" : "border-ink"
+                  }`}
+                >
+                  <p className="font-display text-5xl font-bold sm:text-6xl">{stat.value}</p>
+                  <p className="mt-2 font-display text-base font-bold">{stat.label}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink/70">{stat.detail}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>

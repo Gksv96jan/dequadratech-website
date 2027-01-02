@@ -9,9 +9,11 @@ import { site } from "@/lib/site";
 export function LogoMark({
   className = "h-9 w-auto",
   alt = "",
+  priority = false,
 }: {
   className?: string;
   alt?: string;
+  priority?: boolean;
 }) {
   return (
     <Image
@@ -19,13 +21,14 @@ export function LogoMark({
       alt={alt}
       width={640}
       height={473}
+      priority={priority}
       className={className}
     />
   );
 }
 
 export function Logo({ dark = false }: { dark?: boolean }) {
-  const mark = <LogoMark />;
+  const mark = <LogoMark priority />;
   return (
     <span className="inline-flex items-center gap-2.5">
       {dark ? (

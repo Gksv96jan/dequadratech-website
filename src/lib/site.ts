@@ -138,19 +138,59 @@ export const processSteps = [
   },
 ] as const;
 
-export const capabilities = [
-  "Next.js & React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js APIs",
-  "AWS · Azure · Google Cloud",
-  "Microsoft 365 & Google Workspace",
-  "Networking & remote access",
-  "Endpoint & email security",
-  "Backups & disaster recovery",
-  "Web performance & accessibility",
-  "Technical SEO foundations",
-  "IT audits & roadmaps",
+export const capabilityGroups = [
+  {
+    service: "Managed IT & Support",
+    items: [
+      "Microsoft 365 & Google Workspace",
+      "Networking & remote access",
+      "IT audits & roadmaps",
+    ],
+  },
+  {
+    service: "Cloud & Infrastructure",
+    items: ["AWS · Azure · Google Cloud", "Backups & disaster recovery", "Node.js APIs"],
+  },
+  {
+    service: "Cybersecurity",
+    items: [
+      "Endpoint & email security",
+      "Web performance & accessibility",
+      "Technical SEO foundations",
+    ],
+  },
+  {
+    service: "Web, Apps & Data",
+    items: ["Next.js & React", "TypeScript", "Tailwind CSS"],
+  },
+] as const;
+
+/**
+ * Measured proof points about this very website (re-verify before editing;
+ * last checked January 2027). Deliberately no invented business metrics —
+ * if real client/project numbers become available, add them here with source.
+ */
+export const proofStats = [
+  {
+    value: "0",
+    label: "accessibility violations",
+    detail: "WCAG 2.2 AA axe scan, every page",
+  },
+  {
+    value: "0",
+    label: "known vulnerabilities",
+    detail: "across 447 audited npm dependencies",
+  },
+  {
+    value: "~70 KB",
+    label: "homepage HTML",
+    detail: "prerendered, served worldwide via CDN",
+  },
+  {
+    value: "6",
+    label: "security headers live",
+    detail: "CSP, HSTS, frame, MIME, referrer, permissions",
+  },
 ] as const;
 
 export const engagementModels = [
