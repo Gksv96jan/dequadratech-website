@@ -1,6 +1,6 @@
 # Skill provenance
 
-All 95 skills in this folder live inside the project (portable SSD). Nothing
+All 125 skills in this folder live inside the project (portable SSD). Nothing
 was installed into `~/.config/opencode`, `~/.claude`, or `~/.agents`.
 
 | Folder(s) here | Upstream repo | How it got here |
@@ -8,6 +8,7 @@ was installed into `~/.config/opencode`, `~/.claude`, or `~/.agents`.
 | 67 specialist skills (`nextjs-developer`, `react-expert`, `cloud-architect`, …) | https://github.com/farmage/opencode-skills | Copied from upstream `skills/` (same as its `install.sh --local`) |
 | 26 workflow skills (`frontend-ui-engineering`, `accessibility-engineering`, `spec-driven-development`, …) | https://github.com/addyosmani/agent-skills | Copied from upstream `skills/` (upstream also ships `.opencode/skills` referencing the same files). Equivalent CLI route: `npx skills add addyosmani/agent-skills` |
 | `design-taste-frontend`, `taste-copywriting` | https://github.com/Leonxlnx/taste-skill | Copied from upstream `skills/taste-skill` (renamed to match its frontmatter name `design-taste-frontend`) and `skills/taste-copywriting` |
+| 30 SEO skills (`seo` orchestrator + `seo-technical`, `seo-schema`, `seo-sitemap`, `seo-page`, `seo-content`, `seo-local`, `seo-geo`, …) | https://github.com/AgriciDaniel/claude-seo | Copied from upstream `skills/` (MIT). The repo's Claude-specific Python runners under `scripts/` were NOT copied (they expect `${CLAUDE_PLUGIN_ROOT}` paths) — the SKILL.md instructions are portable and agents run equivalent checks with local tools (curl, python, axe). Re-clone upstream to restore scripts |
 
 ## Intentionally excluded
 

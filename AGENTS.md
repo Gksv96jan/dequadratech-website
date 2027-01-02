@@ -61,13 +61,14 @@ Next.js, React, or Tailwind API you are not 100% sure of, resolve the library
 with Context7 and read the current docs instead of guessing from memory —
 these frameworks move fast and stale syntax is the #1 failure mode here.
 
-## Skills installed in `.opencode/skills/` (95 skills, project-local)
+## Skills installed in `.opencode/skills/` (125 skills, project-local)
 
 | Source | Skills | Notes |
 | --- | --- | --- |
 | `farmage/opencode-skills` | 67 specialist skills (`nextjs-developer`, `react-expert`, `typescript-pro`, `security-reviewer`, …) | OpenCode-native; copied from that repo's `skills/` |
 | `addyosmani/agent-skills` | 26 workflow skills (`frontend-ui-engineering`, `accessibility-engineering`, `planning-and-task-breakdown`, `shipping-and-launch`, …) | Structured planning, accessibility, frontend best practice |
 | `Leonxlnx/taste-skill` | `design-taste-frontend`, `taste-copywriting` | Art direction / typography / anti-template-AI-look rules. **Its `assets/` library (~5,500 stock files) was intentionally not copied** — the skill's own docs allow cutting the library; re-clone the repo if you need the photo/asset library |
+| `AgriciDaniel/claude-seo` | 30 SEO skills (`seo`, `seo-technical`, `seo-schema`, `seo-sitemap`, `seo-page`, `seo-content`, `seo-local`, `seo-geo`, `seo-google`, …) | Technical/on-page/schema/sitemap/local/AI-search SEO playbooks. Upstream Python runners not copied (Claude-specific paths) — see `.opencode/skills/SOURCES.md` |
 
 Full provenance and re-install commands: `.opencode/skills/SOURCES.md`.
 For non-OpenCode agents: read the relevant `SKILL.md` files in `.opencode/skills/`
@@ -76,7 +77,8 @@ directly — `AGENTS.md` (this file) is what they auto-discover.
 Most relevant for everyday work on this site: `nextjs-developer`, `react-expert`,
 `typescript-pro`, `frontend-ui-engineering`, `accessibility-engineering`,
 `design-taste-frontend`, `taste-copywriting`, `performance-optimization`,
-`security-and-hardening`, `shipping-and-launch`.
+`security-and-hardening`, `shipping-and-launch`, `seo-technical`, `seo-schema`,
+`seo-sitemap`, `seo-page`, `seo-content`, `seo-geo`.
 
 ## Code map
 
