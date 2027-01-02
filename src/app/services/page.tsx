@@ -19,18 +19,44 @@ export default function ServicesPage() {
   return (
     <>
       <section className="bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
-            Services
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold text-balance sm:text-5xl">
-            Four quadrants, one accountable partner
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
-            Start with the quadrant that matches your problem. Most clients
-            begin with one and add others over time — nothing is bundled unless
-            you want it to be.
-          </p>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
+          <div>
+            <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
+              Web development · IT services
+            </p>
+            <h1 className="mt-4 font-display text-4xl font-bold text-balance sm:text-5xl">
+              What we do, in four quadrants
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist">
+              Start with the quadrant that matches your problem. Most clients
+              begin with one and add others over time — nothing is bundled unless
+              you want it to be.
+            </p>
+          </div>
+          <ul aria-label="The four service quadrants" className="grid grid-cols-2 gap-3">
+            {services.map((service, index) => (
+              <li key={service.id} className="min-w-0">
+                <a
+                  href={`#${service.id}`}
+                  className={`flex aspect-square w-full min-w-0 flex-col justify-between overflow-hidden rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${
+                    [
+                      "bg-paper text-ink",
+                      "bg-accent-strong text-paper",
+                      "bg-coal text-paper",
+                      "bg-sand text-ink",
+                    ][index]
+                  }`}
+                >
+                  <span className="font-display text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-widest">
+                    {service.quadrant}
+                  </span>
+                  <span className="font-display text-lg leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
+                    {service.title}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

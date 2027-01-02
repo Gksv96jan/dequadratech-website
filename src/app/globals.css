@@ -66,6 +66,25 @@ body {
   animation: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
+/* Exploded-assembly join (home hero quadrants, design-taste-frontend).
+   Only under no-preference; fill backwards so hover transforms still work
+   after the join completes, and reduced-motion users see the joined state. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes quad-join {
+    from {
+      transform: translate(var(--qx, 0px), var(--qy, 0px)) scale(0.96);
+      opacity: 0.3;
+    }
+    to {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+  }
+  .quad-assemble {
+    animation: quad-join 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

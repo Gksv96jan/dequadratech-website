@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import {
   capabilities,
@@ -10,13 +11,15 @@ import {
 } from "@/lib/site";
 import { QuadrantExplorer } from "@/components/QuadrantExplorer";
 import { Faq } from "@/components/Faq";
+import { Tilt } from "@/components/Tilt";
+import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 
 const heroSquareStyles = [
   "bg-paper text-ink",
   "bg-accent-strong text-paper",
   "bg-coal text-paper",
-  "bg-paper/15 text-paper ring-1 ring-paper/30",
+  "bg-sand text-ink",
 ];
 
 export default function HomePage() {
@@ -34,22 +37,62 @@ export default function HomePage() {
           })),
         }}
       />
-      {/* Hero */}
+      {/* Hero — exploded assembly (design-taste-frontend): no eyebrow, title
+          outside the assembly at the seam, context + one action beside it.
+          The four parts join together on load; reduced-motion sees them joined. */}
       <section className="bg-ink text-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:px-8">
-          <div className="rise">
-            <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
-              IT services, done plainly
-            </p>
-            <h1 className="mt-4 font-display text-4xl leading-[1.05] font-bold text-balance sm:text-6xl">
-              Four quadrants.
-              <br />
-              One technology partner.
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-3 lg:gap-x-8 lg:px-8">
+          <h1 className="order-1 font-display text-[clamp(2.3rem,6vw,4.6rem)] leading-[0.98] font-bold tracking-tight text-balance lg:order-2 lg:col-span-2 lg:self-center lg:text-right">
+            Websites and IT,
+            <br />
+            in four quadrants.
+          </h1>
+
+          <Tilt className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-3">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+              <div className="absolute top-0 bottom-0 left-1/2 border-l border-dashed border-white/25" />
+              <div className="absolute top-1/2 right-0 left-0 border-t border-dashed border-white/25" />
+            </div>
+            <ul
+              className="relative grid grid-cols-2 gap-3 sm:gap-4"
+              aria-label="Our four service areas"
+            >
+              {services.map((service, index) => (
+                <li key={service.id} className="min-w-0">
+                  <Link
+                    href={`/services#${service.id}`}
+                    style={
+                      {
+                        "--qx": ["-26px", "26px", "-26px", "26px"][index],
+                        "--qy": ["-26px", "-26px", "26px", "26px"][index],
+                        animationDelay: `${index * 0.12}s`,
+                      } as CSSProperties
+                    }
+                    className={`quad-assemble flex aspect-square w-full min-w-0 flex-col justify-between overflow-hidden rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
+                  >
+                    <span className="font-display text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-widest">
+                      {service.quadrant}
+                    </span>
+                    <span className="font-display text-lg leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
+                      {service.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 z-10 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-accent-strong font-display text-sm font-bold text-white ring-4 ring-ink"
+            >
+              DQ
+            </span>
+          </Tilt>
+
+          <div className="order-3 lg:col-span-1 lg:col-start-3">
+            <p className="max-w-md text-lg leading-relaxed text-mist">
               {site.description}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/contact"
                 className="rounded-sm border-2 border-accent-strong bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors duration-300 hover:bg-transparent"
@@ -63,7 +106,7 @@ export default function HomePage() {
                 Explore the four quadrants
               </Link>
             </div>
-            <p className="mt-8 text-sm text-mist">
+            <p className="mt-7 text-sm text-mist">
               {site.location} · {site.hours} ·{" "}
               <a
                 href={`mailto:${site.email}`}
@@ -73,27 +116,6 @@ export default function HomePage() {
               </a>
             </p>
           </div>
-
-          <ul
-            className="rise-late grid grid-cols-2 gap-3"
-            aria-label="Our four service areas"
-          >
-            {services.map((service, index) => (
-              <li key={service.id} className="min-w-0">
-                <Link
-                  href={`/services#${service.id}`}
-                  className={`flex h-full aspect-square w-full min-w-0 flex-col justify-between overflow-hidden rounded-sm p-5 transition-transform duration-200 hover:-translate-y-1 sm:p-6 ${heroSquareStyles[index]}`}
-                >
-                  <span className="font-display text-[10px] font-semibold tracking-[0.14em] uppercase sm:text-xs sm:tracking-widest">
-                    {service.quadrant}
-                  </span>
-                  <span className="font-display text-lg leading-tight font-bold [overflow-wrap:anywhere] sm:text-2xl">
-                    {service.title}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -108,14 +130,14 @@ export default function HomePage() {
               Pick a quadrant. See what we actually do.
             </h2>
             <p className="mt-4 leading-relaxed text-ink/80">
-              Most businesses do not need every service at once. Choose the area
-              that sounds like your problem today — the detail panel shows what
-              is included, in plain words.
+              Websites and apps, cloud, security, and day-to-day support — pick
+              the area that sounds like your problem today; the detail panel
+              shows what is included, in plain words.
             </p>
           </div>
-          <div className="mt-10">
+          <Reveal className="mt-10">
             <QuadrantExplorer />
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -132,7 +154,8 @@ export default function HomePage() {
               costs before it happens.
             </p>
           </div>
-          <ol className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal className="mt-10">
+          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((step, index) => (
               <li key={step.title} className="border-t-4 border-ink pt-5">
                 <span
@@ -144,13 +167,14 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+          </Reveal>
         </div>
       </section>
 
       {/* Capabilities */}
       <section aria-labelledby="capabilities-heading" className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <Reveal className="grid gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
             <div>
               <h2
                 id="capabilities-heading"
@@ -173,7 +197,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -192,7 +216,8 @@ export default function HomePage() {
               on call as you grow. You can move between them as needs change.
             </p>
           </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <Reveal className="mt-10">
+          <div className="grid gap-8 md:grid-cols-2">
             {engagementModels.map((model, index) => (
               <article
                 key={model.title}
@@ -200,7 +225,7 @@ export default function HomePage() {
                   index === 1
                     ? "border-ink bg-ink text-paper"
                     : "border-sand bg-cream/60"
-                }`}
+                } ${index === 0 ? "md:col-span-2" : ""}`}
               >
                 <span
                   aria-hidden="true"
@@ -210,13 +235,14 @@ export default function HomePage() {
                 <p
                   className={`mt-3 leading-relaxed ${
                     index === 1 ? "text-mist" : "text-ink/80"
-                  }`}
+                  } ${index === 0 ? "max-w-3xl text-lg" : ""}`}
                 >
                   {model.text}
                 </p>
               </article>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -238,14 +264,16 @@ export default function HomePage() {
               Ask something else
             </Link>
           </div>
-          <Faq />
+          <Reveal>
+            <Faq />
+          </Reveal>
         </div>
       </section>
 
       {/* CTA */}
       <section aria-labelledby="cta-heading" className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-          <div className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
+          <Reveal className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">
               <h2
                 id="cta-heading"
@@ -267,7 +295,7 @@ export default function HomePage() {
             >
               Start the conversation
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -48,10 +48,11 @@ export default function AboutPage() {
                 About {site.name}
               </p>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-mist">
-                Solid IT rests on four things done well: supporting people day
-                to day, running reliable infrastructure, keeping it secure,
-                and building the tools that move the business forward. We cover
-                all four — so you deal with one partner, not four
+                DeQuadraTech is an independent web development and IT services
+                company. Solid IT rests on four things done well: supporting
+                people day to day, running reliable infrastructure, keeping it
+                secure, and building the tools that move the business forward.
+                We cover all four — so you deal with one partner, not four
                 finger-pointing vendors.
               </p>
               <Link

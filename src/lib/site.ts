@@ -19,7 +19,7 @@ export const site = {
   metaDescription:
     "DeQuadraTech — managed IT support, cloud, cybersecurity and web development for growing businesses.",
   description:
-    "DeQuadraTech is an IT services company covering managed IT support, cloud and infrastructure, cybersecurity, and web, app and data development — so everyday technology stops being a distraction.",
+    "DeQuadraTech designs and builds websites and web apps, runs your cloud and everyday IT support, and keeps everything secure — so technology stops slowing you down.",
   // TODO(owner): fill in when supplied. Footer/social metadata render only when set.
   socials: {
     twitter: null as string | null,

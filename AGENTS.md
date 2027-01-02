@@ -98,6 +98,7 @@ src/
     Logo.tsx  Header.tsx  Footer.tsx     (server components except Header menu state)
     QuadrantExplorer.tsx                 (client: click/keys to switch quadrant)
     SeamCompare.tsx                      (client: About before/after seam slider)
+    Tilt.tsx  Reveal.tsx                 (client: hero pointer-tilt; scroll-rise reveal)
     Faq.tsx                              (server component: native <details> accordion, no JS)
     ContactForm.tsx                      (client: validation, /api/contact send, mailto/Gmail fallback)
 ```
@@ -105,7 +106,7 @@ src/
 Conventions:
 
 - **Server Components by default.** Add `"use client"` only for state/browser APIs
-  (mark those files' components: Header, QuadrantExplorer, SeamCompare, ContactForm).
+  (mark those files' components: Header, QuadrantExplorer, SeamCompare, Tilt, Reveal, ContactForm).
 - Import alias `@/*` → `src/*`. No relative `../../` imports across folders.
 - All company facts (email, services, FAQs, capabilities) come from `src/lib/site.ts`.
   Never hard-code an email/phone/stat in a component, and never invent client names,
