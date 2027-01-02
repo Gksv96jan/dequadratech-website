@@ -49,13 +49,13 @@ export default function HomePage() {
             in four quadrants.
           </h1>
 
-          <Tilt className="relative order-2 mx-auto w-full max-w-md lg:order-1 lg:col-span-3">
+          <Tilt className="relative order-2 mx-auto w-full lg:order-1 lg:col-span-3">
             <div aria-hidden="true" className="pointer-events-none absolute inset-0">
               <div className="absolute top-0 bottom-0 left-1/2 border-l border-dashed border-white/25" />
               <div className="absolute top-1/2 right-0 left-0 border-t border-dashed border-white/25" />
             </div>
             <ul
-              className="relative grid grid-cols-2 gap-3 sm:gap-4"
+              className="relative grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
               aria-label="Our four service areas"
             >
               {services.map((service, index) => (
@@ -64,8 +64,8 @@ export default function HomePage() {
                     href={`/services#${service.id}`}
                     style={
                       {
-                        "--qx": ["-26px", "26px", "-26px", "26px"][index],
-                        "--qy": ["-26px", "-26px", "26px", "26px"][index],
+                        "--qx": ["-30px", "-10px", "10px", "30px"][index],
+                        "--qy": ["0px", "0px", "0px", "0px"][index],
                         animationDelay: `${index * 0.12}s`,
                       } as CSSProperties
                     }
