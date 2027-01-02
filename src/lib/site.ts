@@ -23,7 +23,7 @@ export const site = {
   // TODO(owner): fill in when supplied. Footer/social metadata render only when set.
   socials: {
     twitter: null as string | null,
-    linkedin: null as string | null,
+    linkedin: "https://www.linkedin.com/company/dequadratech" as string | null,
   },
   // Business WhatsApp in international format, digits only (no +, spaces,
   // or dashes), supplied by owner. The "Start a conversation" CTAs link here.

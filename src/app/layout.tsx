@@ -98,6 +98,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   contactType: "customer support",
                   areaServed: "Worldwide",
                 },
+                ...(site.socials.linkedin
+                  ? { sameAs: [site.socials.linkedin] }
+                  : {}),
                 hasOfferCatalog: {
                   "@type": "OfferCatalog",
                   name: "DeQuadraTech services",
