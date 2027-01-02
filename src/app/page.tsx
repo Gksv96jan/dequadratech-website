@@ -260,6 +260,101 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Illustrative journey chart — pattern only, never presented as results */}
+      <section aria-labelledby="growth-heading" className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <h2
+                id="growth-heading"
+                className="font-display text-3xl font-bold text-balance sm:text-4xl"
+              >
+                From firefighting to covered
+              </h2>
+              <p className="mt-4 leading-relaxed text-ink/80">
+                Most engagements follow this shape: unknowns and recurring issues
+                are highest at the start; coverage climbs as systems get
+                documented, patched and backed up. Your own baseline is measured
+                in the Discover step — in writing, before work starts.
+              </p>
+            </div>
+            <span className="rounded-full border border-ink/20 px-3.5 py-1.5 font-display text-xs font-bold tracking-wide text-ink uppercase">
+              Illustrative example
+            </span>
+          </div>
+          <Reveal className="mt-10">
+            <figure className="rounded-sm border border-sand bg-paper p-5 sm:p-8">
+              <svg
+                viewBox="0 0 640 300"
+                role="img"
+                aria-labelledby="growth-chart-title growth-chart-desc"
+                className="w-full"
+              >
+                <title id="growth-chart-title">Illustrative engagement curve</title>
+                <desc id="growth-chart-desc">
+                  Two illustrative curves over twelve months: time lost to IT
+                  issues falls, while systems covered and documented rises.
+                </desc>
+                {[60, 120, 180, 240].map((y) => (
+                  <line key={y} x1="60" y1={y} x2="600" y2={y} stroke="#E3DCCB" strokeWidth="1" />
+                ))}
+                <line x1="60" y1="255" x2="600" y2="255" stroke="#11151A" strokeOpacity="0.35" strokeWidth="1.5" />
+                <line x1="60" y1="30" x2="60" y2="255" stroke="#11151A" strokeOpacity="0.35" strokeWidth="1.5" />
+                <path
+                  d="M70,238 C190,224 270,158 370,108 C460,62 540,50 592,46"
+                  fill="none"
+                  stroke="#BB3723"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  className="growth-line"
+                />
+                <path
+                  d="M70,52 C180,66 280,138 380,192 C470,228 545,240 592,242"
+                  fill="none"
+                  stroke="#525C66"
+                  strokeWidth="2.5"
+                  strokeDasharray="7 6"
+                  strokeLinecap="round"
+                />
+                <circle cx="70" cy="238" r="5" fill="#BB3723" />
+                <circle cx="592" cy="46" r="5" fill="#BB3723" />
+                <circle cx="70" cy="52" r="4" fill="#525C66" />
+                <circle cx="592" cy="242" r="4" fill="#525C66" />
+                <text x="592" y="34" textAnchor="end" fontSize="14" fontWeight="700" fill="#BB3723">
+                  Systems covered &amp; documented
+                </text>
+                <text x="592" y="216" textAnchor="end" fontSize="14" fill="#525C66">
+                  Time lost to IT issues
+                </text>
+                {[
+                  ["Start", 70],
+                  ["Month 3", 195],
+                  ["Month 6", 325],
+                  ["Month 9", 455],
+                  ["Month 12", 588],
+                ].map(([label, x]) => (
+                  <text
+                    key={label}
+                    x={x}
+                    y="280"
+                    textAnchor="middle"
+                    fontSize="12"
+                    fill="#525C66"
+                  >
+                    {label}
+                  </text>
+                ))}
+              </svg>
+              <figcaption className="mt-4 text-sm leading-relaxed text-ink/70">
+                Illustrative pattern only — not client results, forecasts, or
+                guarantees. Your baseline and targets are agreed in writing
+                before work starts.
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Engagement models */}
       <section aria-labelledby="engagements-heading" className="bg-paper">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">

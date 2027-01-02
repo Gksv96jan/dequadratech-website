@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { services, site } from "@/lib/site";
+import { services, site, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -21,11 +21,8 @@ export default function ServicesPage() {
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
-              Web development · IT services
-            </p>
-            <h1 className="mt-4 font-display text-4xl font-bold text-balance sm:text-5xl">
-              What we do, in four quadrants
+            <h1 className="font-display text-4xl font-bold text-balance sm:text-5xl">
+              Web development &amp; IT, in four quadrants
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-mist">
               Start with the quadrant that matches your problem. Most clients
@@ -126,6 +123,39 @@ export default function ServicesPage() {
           ))}
         </div>
       </div>
+
+      <section aria-labelledby="services-cta-heading" className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <h2
+            id="services-cta-heading"
+            className="max-w-2xl font-display text-3xl font-bold text-balance sm:text-4xl"
+          >
+            Not sure which quadrant you need?
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink/80">
+            Most problems span more than one — a slow website might be hosting,
+            security, or both. Tell us the symptom; we’ll work out the quadrant
+            and give you a written scope before any work starts.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href={whatsappUrl ?? "/contact"}
+              {...(whatsappUrl
+                ? { target: "_blank", rel: "noopener noreferrer" }
+                : {})}
+              className="rounded-sm border-2 border-accent-strong bg-accent-strong px-6 py-3.5 font-display font-bold text-white transition-colors duration-300 hover:bg-transparent"
+            >
+              Start a conversation
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-sm border-2 border-ink px-6 py-3.5 font-display font-bold text-ink transition-colors hover:bg-ink hover:text-paper"
+            >
+              Send the detail form
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

@@ -97,7 +97,7 @@ export function SeamCompare() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-4">
+      <div className="mt-2 flex items-center justify-center gap-4 py-3">
         <label
           htmlFor="seam-range"
           className="font-display text-sm font-semibold tracking-wide text-mist uppercase"
@@ -111,7 +111,7 @@ export function SeamCompare() {
           max={100}
           value={pos}
           onChange={(event) => setPos(Number(event.target.value))}
-          className="w-56 max-w-[60vw] sm:w-72"
+          className="h-6 w-56 max-w-[60vw] cursor-pointer touch-manipulation sm:w-72"
           style={{ accentColor: "#BB3723" }}
         />
       </div>

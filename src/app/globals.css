@@ -85,6 +85,21 @@ body {
   }
 }
 
+/* Illustrative growth-chart line draw (home). Solid path only; the dashed
+   comparison path stays static. Reduced-motion users see the final chart. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes growth-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .growth-line {
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+    animation: growth-draw 1.6s ease-out 0.2s forwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

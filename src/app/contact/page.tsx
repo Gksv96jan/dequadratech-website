@@ -40,11 +40,8 @@ export default async function ContactPage({
   return (
     <>
       <section className="bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p className="font-display text-sm font-semibold tracking-widest text-accent uppercase">
-            Contact
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold text-balance sm:text-5xl">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <h1 className="max-w-3xl font-display text-4xl font-bold text-balance sm:text-5xl">
             Tell us what is slowing you down
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-mist">
