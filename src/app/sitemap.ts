@@ -7,10 +7,10 @@ import { site } from "@/lib/site";
  * falsely signal that every page changed.
  */
 const lastModified = {
-  home: new Date("2026-12-31"),
-  services: new Date("2026-12-31"),
-  about: new Date("2026-12-31"),
-  contact: new Date("2026-12-31"),
+  home: new Date("2027-01-02"),
+  services: new Date("2027-01-02"),
+  about: new Date("2027-01-02"),
+  contact: new Date("2027-01-02"),
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

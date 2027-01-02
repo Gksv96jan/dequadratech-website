@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { site } from "@/lib/site";
+import { services, site } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -22,7 +22,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
+    default: `${site.name} — Web Development & IT Services Company`,
     template: `%s · ${site.name}`,
   },
   description: site.metaDescription,
@@ -91,6 +91,25 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 url: site.url,
                 email: site.email,
                 description: site.metaDescription,
+                logo: `${site.url}/logo.png`,
+                contactPoint: {
+                  "@type": "ContactPoint",
+                  email: site.email,
+                  contactType: "customer support",
+                  areaServed: "Worldwide",
+                },
+                hasOfferCatalog: {
+                  "@type": "OfferCatalog",
+                  name: "DeQuadraTech services",
+                  itemListElement: services.map((service) => ({
+                    "@type": "Offer",
+                    itemOffered: {
+                      "@type": "Service",
+                      name: service.title,
+                      url: `${site.url}/services#${service.id}`,
+                    },
+                  })),
+                },
                 areaServed: "Worldwide",
                 address: {
                   "@type": "PostalAddress",

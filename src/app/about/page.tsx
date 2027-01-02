@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { processSteps, services, site } from "@/lib/site";
 import { SeamCompare } from "@/components/SeamCompare";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "About",
@@ -38,6 +39,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <BreadcrumbJsonLd path="/about" label="About" />
       {/* Afterimage opening (design-taste-frontend): title at the seam,
           context + action on solid ink, before/after demo below. */}
       <section className="bg-ink text-paper">

@@ -1,0 +1,24 @@
+# DeQuadraTech
+
+> DeQuadraTech is a web development and IT services company for growing businesses. We design and build websites and web apps, run cloud and everyday IT support, and keep everything secure — four service quadrants covered by one accountable partner.
+
+## Services
+
+- [Managed IT & Support](https://dequadratech.com/services#managed) — helpdesk, Microsoft 365 / Google Workspace administration, workstation and network setup, patching and backups.
+- [Cloud & Infrastructure](https://dequadratech.com/services#cloud) — cloud migration (AWS, Azure, Google Cloud), hosting, domains/DNS/email setup, remote access, disaster recovery.
+- [Cybersecurity](https://dequadratech.com/services#security) — security hardening, MFA rollout, endpoint and email protection, backup/recovery testing, staff guidance.
+- [Web, Apps & Data](https://dequadratech.com/services#build) — company websites, web applications and dashboards, API integrations, data workflows, performance/accessibility/SEO foundations. Stack: Next.js, React, TypeScript, Tailwind CSS.
+
+## Company
+
+- Based in India, serving clients remotely worldwide.
+- Working model: written scope and agreed costs before work starts; client owns their accounts and data; monthly managed IT, fixed-scope projects, or retained partnership.
+- Contact email: business@dequadratech.com
+- WhatsApp: https://wa.me/919111519599
+
+## Key pages
+
+- [Home](https://dequadratech.com/)
+- [Services](https://dequadratech.com/services)
+- [About](https://dequadratech.com/about)
+- [Contact](https://dequadratech.com/contact)

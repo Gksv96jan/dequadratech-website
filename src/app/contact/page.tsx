@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { ContactForm } from "@/components/ContactForm";
+import { BreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -39,6 +40,7 @@ export default async function ContactPage({
 
   return (
     <>
+      <BreadcrumbJsonLd path="/contact" label="Contact" />
       <section className="bg-ink text-paper">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
           <h1 className="max-w-3xl font-display text-4xl font-bold text-balance sm:text-5xl">
