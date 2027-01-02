@@ -97,6 +97,17 @@ export function Header() {
                 );
               })}
             </ul>
+            <div className="px-1 pt-3 pb-1">
+              <Link
+                href={whatsappUrl ?? "/contact"}
+                {...(whatsappUrl
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+                className="block touch-manipulation rounded-sm bg-accent-strong px-4 py-3 text-center font-display text-base font-bold text-white transition-colors hover:bg-ink"
+              >
+                {whatsappUrl ? "Start a conversation on WhatsApp" : "Start a conversation"}
+              </Link>
+            </div>
           </nav>
         </details>
       </div>
